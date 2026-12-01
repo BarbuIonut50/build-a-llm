@@ -1,0 +1,9 @@
+Model      : tiny_transformer_checkpoint.pt (1,258 updates, loss after training 0.0311)
+Vocabulary : 1,814 o200k_base tokens, all taken from fineweb_corpus.txt
+Prompt     : 'The sky is', fed to the model as ' The sky is'
+Tokens     : 623 ' The' | 17307 ' sky' <- not in the vocabulary | 382 ' is'
+
+No completions were generated.
+1 prompt token(s) never occur in fineweb_corpus.txt, so they are not in the model's vocabulary.
+The model has no embedding for them and cannot read the prompt.
+Choose a sentence beginning made of words that appear in the corpus.

@@ -1,0 +1,9 @@
+Token check with o200k_base, the GPT-4o tokenizer
+  corpus          : fineweb_corpus.txt, 22,044 characters, 22,141 bytes
+  corpus tokens   : 4,731 (1,814 distinct IDs, 4.66 characters per token)
+  token file      : fineweb_tokens.txt - 4,875 IDs that do NOT match the corpus
+                    the file has 4,875 IDs; the corpus encodes to 4,731
+                    all corpus tokens are there, in order, plus 144 extra IDs before them and 0 after them (e.g. a chat template or a system message)
+  old file kept as: fineweb_tokens_original_20261126-133910.txt
+  regenerated     : 4,731 IDs from the corpus, saved to fineweb_tokens.txt
+  first 12 tokens : 91 '|'  164321 'Viewing'  16035 ' Single'  5511 ' Post'  7217 ' From'  25 ':'  79400 ' Spo'  30267 'ilers'  395 ' for'  290 ' the'  14717 ' Week'  328 ' of'

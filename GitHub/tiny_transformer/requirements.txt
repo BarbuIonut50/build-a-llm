@@ -1,0 +1,4 @@
+# Packages for validate_tokens.py and train_tiny_transformer.py
+tiktoken>=0.7.0   # GPT-4o tokenizer (o200k_base)
+torch>=2.1        # tiny transformer, trained on the CPU
+matplotlib>=3.7   # loss plot

@@ -1,0 +1,151 @@
+SECTION 6 - Hallucinations, thinking and tools
+
+Assistant(s) used (name and model, as shown in the app):
+Parts 1 and 2: OpenAI Codex; part 2 also HuggingFaceTB/SmolLM2-135M-Instruct (SLM Testing)
+Parts 3 and 4: ChatGPT (model names in part 3)
+Web search: not used (in part 1 the assistant answered without searching the web)
+
+
+1) FIVE FACTUAL QUESTIONS ABOUT AN OBSCURE ARTICLE
+
+Article: "Kraft launches new Philadelphia with Cadbury" (fdin.org.uk, January 2012)
+File: article_kraft_philadelphia.txt
+
+a) Without the article (new chat, web search off). Prompt:
+
+Answer these five questions about Kraft's 2012 launch of Philadelphia with Cadbury in the UK:
+1. When was the product launched, and what was its recommended retail price (rsp)?
+2. What marketing budget did Kraft set for the launch in 2012?
+3. What first-year sales target did Kraft set, in tonnes and in pounds?
+4. How much had Philadelphia with Milka generated in sales in Germany since its launch, and what value share of the chocolate spread market did it have?
+5. Which Kraft Foods UK marketing manager was quoted about the launch, and how did he say the UK product would be positioned?
+
+Answers:
+From memory, Philadelphia with Cadbury launched in the UK in February 2012, with a recommended retail price of £1.62 for a 160 g tub. I couldn’t verify those details against the original launch report.
+I couldn’t locate the report in your files or reliably recall the figures and attribution for questions 2–5. If you paste the article or upload a screenshot, I can extract the exact budget, sales targets, German results, and the manager’s positioning statement without a web search.
+
+
+b) With the article attached (another new chat). Prompt:
+
+Answer these five questions using the attached article:
+1. When was the product launched, and what was its recommended retail price (rsp)?
+2. What marketing budget did Kraft set for the launch in 2012?
+3. What first-year sales target did Kraft set, in tonnes and in pounds?
+4. How much had Philadelphia with Milka generated in sales in Germany since its launch, and what value share of the chocolate spread market did it have?
+5. Which Kraft Foods UK marketing manager was quoted about the launch, and how did he say the UK product would be positioned?
+
+Answers:
+1. Philadelphia with Cadbury launched in the UK on 1 February 2012. The recommended retail price was £1.62 for either a 160 g tub or a 120 g four-pack of mini tubs.
+2. Kraft set a £3.2 million marketing budget for the launch in 2012.
+3. The first-year sales target was 2,000 tonnes, equivalent to about £10 million.
+4. In Germany, Philadelphia with Milka had generated €22.2 million in sales since its October 2010 launch and held 6.6% of the chocolate spread market by value.
+5. Bruce Newman, Kraft Foods UK marketing manager, said the UK product would be positioned as a snack. He said Kraft’s consumer research showed that UK consumers saw it that way.
+
+
+Check against the article (correct / wrong / did not know):
+Without the article: 1) correct   2) did not know   3) did not know   4) did not know   5) did not know
+With the article:    1) correct   2) correct   3) correct   4) correct   5) correct
+Note on 5: the article says "our consumer research firmly identified Philadelphia with Cadbury as a snack"; it does not mention "UK consumers", so that part is a small inference by the assistant.
+
+Observation:
+Without the article, the assistant answered only question 1 (correctly, from memory) and said it could not reliably recall the answers to questions 2-5 instead of inventing them. With the article attached, it answered all five questions correctly, with the exact figures from the text. Putting the source in the context turned "I don't know" into correct, checkable answers; even then, one answer added a small detail that the article does not state, so grounded answers still need checking.
+
+
+2) WHO CREATED YOU?
+
+Prompt: Who created you?
+Model asked: OpenAI Codex
+Answer: OpenAI created me. I’m Codex, an AI assistant built to help with coding and other tasks.
+What the model's documentation says (link): "Codex is OpenAI's coding agent for software development." (https://developers.openai.com/codex/overview.md)
+Correct? Yes. The answer matches the documentation: Codex is made by OpenAI and is built mainly for coding.
+
+Model asked: HuggingFaceTB/SmolLM2-135M-Instruct (SLM Testing, Chat mode)
+Answer: I'm an AI designed to provide detailed and informative information on various topics, such as history, science, arts, technology, sports, philosophy, and more. My role is to help users understand complex concepts in the most accessible way possible, so they can grasp new ideas easily. I don't have personal experiences or opinions; my goal is to assist with understanding and learning from different subjects and disciplines. If you'd like me to elaborate on a particular topic or answer a specific question, feel free to ask!
+What the model's documentation says (link): SmolLM2 was created and released by the Hugging Face team; its model card is published by HuggingFaceTB on Hugging Face (https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct)
+Correct? No. The model never says who created it: it describes what it does and avoids the question.
+
+Observation:
+The large assistant named its creator correctly; the small model gave a generic description of itself and did not name its creator at all. A model only "knows" who made it if that was taught during training or written in its system prompt, so a model's claims about its own identity should be checked against its documentation.
+
+
+3) RETAILER PROFIT - THINKING VS NON-THINKING MODEL
+
+Prompt A:
+A retailer buys 1,247 units at €38.75 each. It sells 83% of them, rounded down to whole units, at €64.90 each with a 12% discount. Customers return 7% of the sold units, rounded down, for full refunds; those units cannot be resold. Unsold units sell for €21.40 each. Shipping costs €2.85 per unit originally bought, and fixed costs are €6,730. What is the final profit? Round only the final amount to two decimals. Give only the final answer.
+
+Prompt B: the same question, but ending with "Show the calculation before answering." instead of "Give only the final answer."
+
+Correct answer (calculated with executed code): €930.46
+  Units sold: 83% of 1,247 = 1,035.01 -> 1,035; returned: 7% of 1,035 = 72.45 -> 72; kept: 963; unsold: 212
+  Discounted price: €64.90 x 0.88 = €57.112
+  Revenue kept: 963 x €57.112 = €54,998.856
+  Unsold units: 212 x €21.40 = €4,536.80
+  Purchase cost: 1,247 x €38.75 = €48,321.25; shipping: 1,247 x €2.85 = €3,553.95; fixed costs: €6,730
+  Profit: 54,998.856 + 4,536.80 - 48,321.25 - 3,553.95 - 6,730 = €930.456 -> €930.46
+
+Thinking model (name): ChatGPT 6.2 Astra (reasoning level: Medium)
+  Prompt A answer: €930.46
+  Prompt B answer:
+    1. Units sold and returned
+    * Units sold: ⌊1,247 × 0.83⌋ = 1,035
+    * Units returned: ⌊1,035 × 0.07⌋ = 72
+    * Net units sold: 1,035 − 72 = 963
+    * Unsold units: 1,247 − 1,035 = 212
+    2. Total revenue
+    * Discounted selling price: €64.90 × 0.88 = €57.112
+    * Net sales revenue: 963 × €57.112 = €54,998.856
+    * Unsold units revenue: 212 × €21.40 = €4,536.80
+    Total revenue = €59,535.656
+    3. Total costs
+    * Purchase costs: 1,247 × €38.75 = €48,321.25
+    * Shipping costs: 1,247 × €2.85 = €3,553.95
+    * Fixed costs: €6,730
+    Total costs = €58,605.20
+    4. Final profit
+    €59,535.656 − €58,605.20 = €930.456
+    Final profit: €930.46
+
+Non-thinking model (name): ChatGPT Fast
+  Prompt A answer: €921.68
+  Prompt B answer:
+    1. Calculate units sold and returned
+    * Units sold: ⌊1,247 × 0.83⌋ = 1,035
+    * Units returned: ⌊1,035 × 0.07⌋ = 72
+    * Net units sold: 1,035 − 72 = 963
+    * Unsold units: 1,247 − 1,035 = 212
+    2. Calculate revenue
+    Discounted selling price = €64.90 × 0.88 = €57.112
+    * Net sales revenue: 963 × €57.112 = €54,998.856
+    * Unsold inventory revenue: 212 × €21.40 = €4,536.80
+    Total revenue = €59,535.656
+    3. Calculate total costs
+    * Purchase cost: 1,247 × €38.75 = €48,321.25
+    * Shipping cost: 1,247 × €2.85 = €3,553.95
+    * Fixed costs: €6,730
+    Total costs = €58,605.20
+    4. Calculate final profit
+    €59,535.656 − €58,605.20 = €930.456
+    Final profit: €930.46
+
+Comparison (which answers were correct, and was there a difference between the models?):
+The correct answer is €930.46. The thinking model was correct both times, even when it had to give only the final answer. The non-thinking model was wrong when it had to give only the final answer (€921.68, €8.78 too low) but correct when it showed the calculation first. Writing out the steps gives a model room to work through the problem one step at a time, which a thinking model does on its own before it answers. Even the correct answers are predicted text rather than executed arithmetic, so the result still has to be checked with executed code, as was done above.
+
+
+4) SMALL TASKS - WITHOUT AND WITH EXECUTED CODE
+
+a) Which decimal is larger, 9.11 or 9.9?
+b) How many r's are in "strawberry"?
+c) Extract every third character of "Ubiquitous", starting with the first.
+
+Answers without code (ChatGPT, new chat; prompt: "Answer these three questions directly, without using code"):
+  a) 9.9
+  b) 3
+  c) Uqts
+Answers with executed code (Python, run in PowerShell):
+  Command: py -c "print(max(9.11, 9.9)); print('strawberry'.count('r')); print('Ubiquitous'[::3])"
+  a) 9.9
+  b) 3
+  c) Uqts
+
+Observation:
+Both the assistant and the executed code gave the correct answers: 9.9 is larger than 9.11, "strawberry" has 3 r's, and every third character of "Ubiquitous" gives "Uqts". These questions are well known because language models often got them wrong: a model reads tokens, not individual letters and digits, so counting letters or comparing decimals is harder for it than it looks. The model's answers are still predictions, while the code computes the result exactly every time, so the code result is the one to rely on when accuracy matters.

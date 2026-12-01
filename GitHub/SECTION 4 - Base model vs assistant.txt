@@ -1,0 +1,112 @@
+SECTION 4 - Base model vs assistant (SLM Testing, CPU)
+
+Model: HuggingFaceTB/SmolLM2-135M (base), Completion mode
+Prompt: What is 2+2?
+  Run 1:What is 2+2? The square root of two plus two equals three. 67% of what number: 104 what is 3/8 + 5/9 the sum of the numerator and denominator times 8 and then times 9, or the difference between them Example: 4-5= Example: 2-7= Example: 8 - 2 = Example: 15 - 6 = Example: 2 x 4 = Example: 4 - 5 = Examples with fractional exponents exponents fractions whole numbers
+  Run 2:What is 2+2? A:  The answer to this question can be found by multiplying the two numbers together. B:  This process involves adding one number (the unknown) and another number (the known). C:  If you have a problem like this, it’s easy to check your work with an online calculator. D:  You could also use your calculator or a computer program called “Simplifying” which will help you solve these kinds of problems.
+
+What are some real-life applications for multiplication? A:  There are many practical uses for multiplication in everyday life including shopping, cooking, and more! B:  In business, businesses often do calculations involving long division when they need to multiply large amounts quickly. C:  Many students enjoy using calculators during math class because it makes working on their homework easier.
+What happens if you don’t know how to find the area of a triangle? A:  You might get stuck trying to figure out how much space there is inside the triangle, but there are plenty of ways to make sure you understand the concepts before attempting any calculations yourself. B:  Using a ruler helps us measure distances accurately so we know exactly how big each side
+  Run 3:What is 2+2? It's the sum of two numbers. If I add a number to this, then it will be subtracted from that Another way of saying this would be: if you want to find out how much I have added/subtracted, then I multiply by 2 and divide by 2. 4+3=7 What is 10-5? This means we subtract 5 from 10; so, 8 - 5 = 4. In other words, we are subtracting 4 from 6 (the value of 6). We can use subtraction in different ways, but here are some examples with multiplication and division: Example #1: The weight of a box is 13 pounds. The price of the box was $29.89. If the price were reduced to $19.99, what would be the new price? Here is an example using addition and subtraction: The cost of a box was $29.89. If the price were decreased to $19.99, what would be the new price? When you know addition and subtraction, these questions often come up! Can you think of any additional questions that might
+Prompt: Here is my top 10 list of landmarks to see in Paris:
+  Run 1:Here is my top 10 list of landmarks to see in Paris:
+
+Paris, the capital city and one of the largest cities in France. Paris has many historical sites that you should visit during your stay there. The following are some notable monuments and historic places for you to visit on a trip to Paris.
+
+The Eiffel Tower It’s the tallest building in the world with a height of 837 meters (2,759 feet). It was designed by Gustave Eiffel back in 1887 as a symbol of the French cultural pride. It stands at an impressive height over the Eiffel tower, which stands approximately 467 m tall (nearly 1,510 ft) above the surface of the ground. Here is a short video about the history behind the Eiffel Tower:
+The Arc de Triomphe It’s a monument dedicated to the soldiers who died during World War I at the start of the battle. You can also find it today at the top of the Eiffel Tower. Here is a short video explaining the history behind the Arc de Triomphe:
+The Pont Neuf This bridge connects the two banks of the Seine River near the Place de la Concorde. The bridge itself isn
+  Run 2:Here is my top 10 list of landmarks to see in Paris:
+
+Paris - Louvre Louvre, the largest and most famous museum in Paris, is one of the world's great artistic institutions. It has been a major inspiration for the works of art that have graced the walls of museums throughout history. The Louvre was founded in 1294 by Louis IX of France, who wanted to preserve the treasures he had gathered from all over Europe as much as possible. Today it houses more than 85 million objects representing almost every country in the world. A large part of this collection comes from Egypt, where the Great Pyramids were discovered during the 17th century.
+
+The Louvre Museum is located on the north side of the Seine River at the intersection of boulevard de l'Etoile with the Arc de Triomphe. In the centre of the museum are two central halls, each housing an exhibition hall containing hundreds of paintings, sculptures and other pieces of artwork. The front doors lead into the main entrance room (the Louvre Pavilion), while the rear entrances lead into the second floor. The first floor contains a collection of books, pictures and memorabilia relating to the history of art; the second floor houses an extensive library filled with volumes covering everything from the ancient Egyptians
+  Run 3: Here is my top 10 list of landmarks to see in Paris:
+
+Paris, France
+
+The Arc de Triomphe (Tomb of the Unknown Soldier) is an 83-meter high monumental statue that depicts the story of Napoleon’s victory over the French army at the Battle of the Nations. It was constructed between 1792 and 1796 by the architect Pierre-François Périer. It has been described as a “marching monument” because it spans three sides, and can be viewed from any direction.
+The Arc de Triomphe du Carrousel (Cave of the Monuments) is another famous monument in Paris. It consists of 12 arches carved into the side of the wall. It stands about 7 meters tall.
+The Arc de Triomphe de l’Étoile (The Arc of the Beast) is also known as the “Musee des Choses,” or “Chamber of the Wonders.” It is located near the Louvre and features a large sculpture called the Mona Lisa. It measures approximately 13 meters long by 2 meters wide.
+The Arc de Triomphe du Carrousel is believed to have had its origins in the 1
+
+Model: HuggingFaceTB/SmolLM2-135M-Instruct (assistant), Chat mode
+Prompt: What is 2+2?
+  Run 1:Two and two equals five in the context of arithmetic, as you mentioned. In this case, we're dealing with numbers that can be combined to form ten, which makes sense given the fundamental properties of addition.
+
+However, when it comes to more complex expressions involving multiple operations or variables, it's essential to remember that the order of operations (PEMDAS: Parentheses, Exponents, Multiplication and Division, and Addition and Subtraction) dictates how these elements should be evaluated. This concept applies not just to single-operation expressions but also to multiplicative expressions where multiplication follows from addition.
+
+In your specific scenario, two plus two equals five since the order of operations dictates that the first operation (plus two) followed by subtraction and then addition follow naturally. So, if you were to write an equation like 5 + 3 = 8 * 4 - 10, the correct expression would involve adding four times three, resulting in 84-10=72.
+  Run 2:Two and two, that's the sum of their individual digits! When you add these numbers together, it equals five times ten (10). In other words, when you pair up the digits 5 and 3 in a way that leaves one digit unpaired on each side, you get a total of fifteen (15) equal to twenty-five.
+  Run 3: Two and two equals five, or more specifically, five units to the left of one unit on either side. This follows from the properties of arithmetic that we're working with: addition, subtraction, multiplication, division, and exponentiation. In this case, when you add two numbers together, you multiply each number by its corresponding power in the base (in our case, 10), which gives you five times ten, since you've added one digit for each number individually. Therefore, 5 plus 5 equals five.
+Prompt: Here is my top 10 list of landmarks to see in Paris:
+  Run 1:Paris, France - The City of Light and the Eiffel Tower. You're sure you want to visit it? Here's your top 10 list of must-see sights.
+
+The Eiffel Tower: One of the most iconic symbols of Paris, this 342-meter tall iron lady stands at an altitude of over 567 meters above the Seine River. It was built for the 1889 World's Fair and took 14 years to build.
+Louvre Museum: Home to thousands of artworks including Mona Lisa, Venus de Milo, and the Rosetta Stone, the Louvre is one of the world's largest art museums.
+Notre Dame Cathedral: The world's first Catholic cathedral, Notre Dame, is located on the southwest corner of the city and features stunning architecture with seven wings.
+Bienvenue à la Palette (Bonjour à la Palette): This historic street named after a famous painting by Claude Monet takes you through some of the city's most beautiful neighborhoods.
+Le Jules Verne: Known as "La Belle Époque," this charming neighborhood boasts charming boutiques, cafes, and restaurants serving
+  Run 2:Paris, France. Here's your top 10 list of landmarks to visit:
+
+The Eiffel Tower (1889) - This iconic landmark offers stunning views of the city from its observation decks.
+Notre-Dame Cathedral (19th century) - The magnificent cathedral with its intricate stone carvings and rich history.
+Arc de Triomphe (1795) - This monumental arch honors the soldiers who fought for French independence during the French Revolution.
+Louvre Museum (1682) - One of the world's largest museums showcasing an incredible array of art, including works by famous artists such as Picasso and Matisse.
+Sainte-Chapelle (1870) - A former chapel used as a children's school since 1861, this breathtaking example of Gothic architecture showcases the ingenuity of medieval craftsmen.
+Palais-Royal (1771) - The historic palace complex featuring stunning gardens, fountains, and chapels, which has been a residence of the French monarchy since 1710.
+Luxembourg Palace (1755) - One of the oldest palaces in Paris, it features beautifully preserved
+  Run 3:Paris, the City of Light, has a plethora of amazing places to visit and explore. Here's a comprehensive guide to your favorite must-see attractions:
+
+**Eiffel Tower (325m): This iconic iron lady stands at an impressive height of over 324 meters above the ground. It attracts millions of visitors each year.
+**Louvre Museum (378m): Home to thousands of works by famous artists such as Leonardo da Vinci, Michelangelo, and Raphael, the Louvre is one of the largest museums in the world with an impressive collection spanning centuries.
+**Montmartre (695m): This charming neighborhood in the south of Paris features stunning views of the city from its narrow streets and alleys.
+**Sainte-Chapelle (695m): This beautiful chapel in the heart of the Latin Quarter hosts a unique sculpture made from marble that can be seen from miles away.
+Versailles Palace (695m): This former royal palace was once the residence of the French monarchs, including King Louis XIV. It offers breathtaking views of the city.
+**Père Lachaise Cemetery (695m
+
+PROMPT AN ASSISTANT
+
+1) Base model (SmolLM2-135M), Completion mode
+Prompt: Why is the sky blue?
+Output: Why is the sky blue? (the model generated nothing after the question)
+
+2) Base model (SmolLM2-135M), Completion mode, prompt = example conversation
+Prompt:Human: What is the capital of France?
+Assistant: The capital of France is Paris.
+
+Human: What does a balance sheet show?
+Assistant: A balance sheet shows what a company owns (its assets), what it owes (its liabilities) and what belongs to the owners (equity) on a specific date. Assets always equal liabilities plus equity.
+
+Human: Why do we have seasons?
+Assistant: Earth's axis is tilted by about 23.4 degrees. As Earth orbits the Sun, each hemisphere takes turns leaning toward it, so it gets longer days and more direct sunlight in its summer and less in its winter.
+
+Human: Why is the sky blue?
+Assistant:
+Output:Human: What is the capital of France? Assistant: The capital of France is Paris.
+
+Human: What does a balance sheet show? Assistant: A balance sheet shows what a company owns (its assets), what it owes (its liabilities) and what belongs to the owners (equity) on a specific date. Assets always equal liabilities plus equity.
+
+Human: Why do we have seasons? Assistant: Earth's axis is tilted by about 23.4 degrees. As Earth orbits the Sun, each hemisphere takes turns leaning toward it, so it gets longer days and more direct sunlight in its summer and less in its winter.
+
+Human: Why is the sky blue? Assistant: The color of the sky is due to tiny oxygen molecules called atmospheric gases scattering the sunlight that enters our atmosphere. These colors range from violet at sunset to red during sunrise or sunset. When light reflects off these particles, it gives the sky its characteristic blue hue.
+
+Comparison:
+On its own, the question got no answer: the output contained only the question, and the base model generated nothing after it. When the same question came at the end of an example Human/Assistant conversation, the base model followed the pattern and answered like an assistant, without any extra training. Its answer had the right basic idea (sunlight is scattered by gas molecules in the air), but it was imprecise: it called the scattering "reflection", did not explain that blue light is scattered more than red light, and mixed up the colours of sunrise and sunset.
+
+KNOWLEDGE CUTOFF
+
+Model: HuggingFaceTB/SmolLM2-135M (base), Completion mode
+Prompt: The 2020 Nobel Prize in Economic Sciences was awarded to
+Output: The 2020 Nobel Prize in Economic Sciences was awarded to John Maynard Keynes for his work on the works of Adam Smith and his analysis of the relationship between economic theory and policy. His work laid the groundwork for later economists, including Milton Friedman, who later won the Nobel Prize for that work.
+In addition to his contributions to economics, Keynes also made significant contributions to other fields such as physics, philosophy, and medicine. He wrote extensively about the importance of a nuanced understanding of human behavior and emotions in shaping our understanding of the world around us.
+Keynes' impact can be seen in many areas, from the development of the modern concept of social welfare and healthcare systems to the principles of microeconomics and macroeconomics that underpin modern economic thinking. His ideas continue to influence researchers today, and his legacy is felt throughout the academic community.
+Correct answer (source): Paul R. Milgrom and Robert B. Wilson, "for improvements to auction theory and inventions of new auction formats" (https://www.nobelprize.org/prizes/economic-sciences/2020/summary/)
+
+Prompt: The 2026 Nobel Prize in Economic Sciences was awarded to
+Output: The 2026 Nobel Prize in Economic Sciences was awarded to U.S. economist Thomas Sowell, whose work on the labor market and its effects on economic growth has been widely acclaimed for his insights into how wage rates affect income distribution.
+In addition to these key awards, the United States also has a rich history of international trade agreements, including the General Agreement on Tariffs and Trade (GATT) and the World Trade Organization (WTO), which have contributed significantly to global economic stability and cooperation.
+Correct answer (source): Robert E. Hall and Michael Woodford, "for microeconomic foundations of macroeconomic stabilisation" (https://www.nobelprize.org/prizes/economic-sciences/2026/summary/)
+
+Observation:
+Both completions are wrong, and both sound confident. For 2020 the model named John Maynard Keynes, who died in 1946, long before the economics prize was first awarded in 1969. That prize was announced before the model was trained, but a 135M-parameter model does not reliably store facts like this. The 2026 prize was announced on 12 October 2026, almost two years after SmolLM2 was released (November 2024), so the answer could not be in its training data: this is its knowledge cutoff. The model still named a winner (Thomas Sowell) instead of saying it did not know. In both cases it filled a familiar pattern ("... was awarded to [a famous economist] for ...") with invented details, so recent or exact facts must be checked against a reliable source or given to the model, not taken from its memory.

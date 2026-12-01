@@ -1,0 +1,134 @@
+"""Complete "The sky is ..." 100 times with the trained tiny transformer.
+
+Loads outputs/tiny_transformer_checkpoint.pt (saved by train_tiny_transformer.py),
+generates 100 completions and saves them in outputs/sky_completions.txt.
+
+The model can only read tokens that occur in fineweb_corpus.txt, because its
+vocabulary was built from the corpus. If the prompt contains a token outside
+that vocabulary, no completions can be generated: the script then names the
+missing tokens and saves that explanation in sky_completions.txt instead.
+
+Run:  python sky_completions.py
+"""
+import argparse
+import sys
+from pathlib import Path
+
+import tiktoken
+import torch
+
+from train_tiny_transformer import MAX_NEW_TOKENS, TEMPERATURE, TOP_K, TinyGPT, stream_generate
+from validate_tokens import use_utf8_console
+
+HERE = Path(__file__).resolve().parent
+DEFAULT_CHECKPOINT = HERE / "outputs" / "tiny_transformer_checkpoint.pt"
+DEFAULT_OUT = HERE / "outputs" / "sky_completions.txt"
+
+
+def write(text):
+    """Print a piece of text at once (used to stream tokens)."""
+    sys.stdout.write(text)
+    sys.stdout.flush()
+
+
+def load_model(path):
+    """Rebuild the model from the checkpoint, with its weights and vocabulary."""
+    ckpt = torch.load(path, map_location="cpu", weights_only=True)
+    cfg = ckpt["model_config"]
+    model = TinyGPT(cfg["vocab_size"], cfg["block_size"], cfg["d_model"], cfg["n_layer"], cfg["n_head"])
+    model.load_state_dict(ckpt["model_state_dict"])
+    model.eval()
+    return model, ckpt
+
+
+def describe_tokens(enc, ids, missing):
+    """'ID text' for each token, marking the ones outside the vocabulary."""
+    parts = []
+    for t in ids:
+        flag = " <- not in the vocabulary" if t in missing else ""
+        parts.append(f"{t} {enc.decode([t])!r}{flag}")
+    return " | ".join(parts)
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Complete a sentence beginning many times with the trained model.")
+    parser.add_argument("--prompt", default="The sky is", help='sentence beginning (default: "The sky is")')
+    parser.add_argument("--n", type=int, default=100, help="number of completions (default: 100)")
+    parser.add_argument("--checkpoint", default=str(DEFAULT_CHECKPOINT), help="trained model")
+    parser.add_argument("--out", default=str(DEFAULT_OUT), help="results file")
+    args = parser.parse_args()
+    use_utf8_console()
+    if args.n < 1:
+        raise SystemExit("--n must be at least 1")
+
+    checkpoint_path, out_path = Path(args.checkpoint), Path(args.out)
+    if not checkpoint_path.is_file():
+        raise SystemExit(f"Checkpoint not found: {checkpoint_path}\nRun train_tiny_transformer.py first.")
+    model, ckpt = load_model(checkpoint_path)
+    enc = tiktoken.get_encoding(ckpt["tokenizer"])
+    compact_to_o200k = ckpt["compact_to_o200k"]                 # internal ID -> o200k_base ID
+    o200k_to_compact = {t: i for i, t in enumerate(compact_to_o200k)}
+    seed = ckpt["seed"]
+
+    prompt = args.prompt.strip().rstrip(".…").strip()  # "The sky is …" -> "The sky is"
+    # In the corpus a sentence starts after a space, so ' The' (with the space) is
+    # the form the model has seen. Try that form first, then the prompt as typed.
+    best = None
+    for candidate in (" " + prompt, prompt):
+        ids = enc.encode_ordinary(candidate)
+        missing = {t for t in ids if t not in o200k_to_compact}
+        if best is None or len(missing) < len(best[2]):
+            best = (candidate, ids, missing)
+        if not missing:
+            break
+    fed, prompt_ids, missing = best
+
+    header = [
+        f"Model      : {checkpoint_path.name} ({ckpt['updates']:,} updates, "
+        f"loss after training {ckpt['loss_after']:.4f})",
+        f"Vocabulary : {len(compact_to_o200k):,} o200k_base tokens, all taken from fineweb_corpus.txt",
+        f"Prompt     : {prompt!r}, fed to the model as {fed!r}",
+        f"Tokens     : {describe_tokens(enc, prompt_ids, missing)}",
+    ]
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+
+    if missing:
+        lines = header + [
+            "",
+            "No completions were generated.",
+            f"{len(missing)} prompt token(s) never occur in fineweb_corpus.txt, so they are not in the "
+            "model's vocabulary.",
+            "The model has no embedding for them and cannot read the prompt.",
+            "Choose a sentence beginning made of words that appear in the corpus.",
+        ]
+        text = "\n".join(lines) + "\n"
+        write(text)
+        out_path.write_text(text, encoding="utf-8")
+        write(f"\nSaved this explanation to {out_path}\n")
+        raise SystemExit(1)
+
+    prompt_compact = [o200k_to_compact[t] for t in prompt_ids]
+    shown = enc.decode(prompt_ids).strip()
+    header += [
+        f"Sampling   : {args.n} completions, {MAX_NEW_TOKENS} new tokens each, temperature {TEMPERATURE}, "
+        f"top-k {TOP_K}, seeds {seed}..{seed + args.n - 1}",
+        "The prompt is in [brackets]; everything after it was generated by the model.",
+    ]
+    write("\n".join(header) + "\n\n")
+
+    completions = []
+    for i in range(args.n):
+        write(f"{i + 1:03d} [{shown}]")
+        new_ids = stream_generate(model, enc, prompt_compact, compact_to_o200k, seed + i, write)
+        write("\n")
+        completions.append(enc.decode(new_ids))
+
+    distinct = len(set(completions))
+    lines = header + [""] + [f"{i + 1:03d} [{shown}]{c}" for i, c in enumerate(completions)]
+    lines += ["", f"Distinct completions: {distinct} of {args.n}"]
+    out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    write(f"\nDistinct completions: {distinct} of {args.n}\nSaved to {out_path}\n")
+
+
+if __name__ == "__main__":
+    main()
